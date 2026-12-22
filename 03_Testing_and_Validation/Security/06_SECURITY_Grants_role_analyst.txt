@@ -1,0 +1,29 @@
+﻿==========================================================
+SECTION: 06_SECURITY
+TEST: Grants_role_analyst
+STATUS: PASS
+==========================================================
+
+Grants for role_analyst@%
+GRANT USAGE ON *.* TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_overdue_requests` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_possible_duplicate_requests` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_request_masked` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_request_summary_by_category` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_slot_utilization` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_install_rehearsal`.`v_student_masked` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_overdue_requests` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_possible_duplicate_requests` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_request_masked` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_request_summary_by_category` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_slot_utilization` TO `role_analyst`@`%`
+GRANT SELECT ON `issm_test_20261212`.`v_student_masked` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`rpt_accommodation_occupancy` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`rpt_officer_workload` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`rpt_permits_expiring` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`rpt_students_without_insurance` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`rpt_accommodation_occupancy` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`rpt_officer_workload` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`rpt_permits_expiring` TO `role_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`rpt_students_without_insurance` TO `role_analyst`@`%`
+

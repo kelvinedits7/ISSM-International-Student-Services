@@ -1,0 +1,18 @@
+﻿==========================================================
+SECTION: 06_SECURITY
+TEST: Grants_role_admin
+STATUS: PASS
+==========================================================
+
+Grants for role_admin@%
+GRANT USAGE ON *.* TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_db`.`sp_create_category` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_db`.`sp_update_student` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`sp_create_category` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`sp_update_student` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_create_category` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_create_staff` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_create_term` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_register_student` TO `role_admin`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_update_student` TO `role_admin`@`%`
+

@@ -1,0 +1,15 @@
+﻿==========================================================
+SECTION: 04_SECURITY
+TEST: Account_Inventory
+STATUS: PASS
+==========================================================
+
+user	host	account_locked	password_expired
+issm_S0001	localhost	N	N
+issm_S0002	localhost	N	N
+issm_owner	localhost	N	N
+role_admin	%	Y	Y
+role_analyst	%	Y	Y
+role_coordinator	%	Y	Y
+role_officer	%	Y	Y
+

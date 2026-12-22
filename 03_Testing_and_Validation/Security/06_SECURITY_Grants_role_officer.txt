@@ -1,0 +1,22 @@
+﻿==========================================================
+SECTION: 06_SECURITY
+TEST: Grants_role_officer
+STATUS: PASS
+==========================================================
+
+Grants for role_officer@%
+GRANT USAGE ON *.* TO `role_officer`@`%`
+GRANT SELECT ON `issm_test_20261212`.* TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_db`.`sp_update_student` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_install_rehearsal`.`sp_update_student` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_assign_request` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_book_appointment` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_cancel_booking` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_change_request_status` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_open_request` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_record_outcome` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_register_student` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_test_20261212`.`sp_update_student` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_transaction_test_20261213`.`sp_assign_accommodation` TO `role_officer`@`%`
+GRANT EXECUTE ON PROCEDURE `issm_transaction_test_20261213`.`sp_book_appointment` TO `role_officer`@`%`
+

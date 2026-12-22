@@ -1,0 +1,10 @@
+﻿==========================================================
+SECTION: 05_SECURITY
+TEST: Role_Membership
+STATUS: PASS
+==========================================================
+
+FROM_USER	FROM_HOST	TO_USER	TO_HOST	WITH_ADMIN_OPTION
+role_admin	%	issm_S0001	localhost	N
+role_officer	%	issm_S0002	localhost	N
+

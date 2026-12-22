@@ -1,0 +1,13 @@
+﻿==========================================================
+SECTION: 09_INTEGRITY
+TEST: Evidence_Database_Integrity
+STATUS: PASS
+==========================================================
+
+Check_Name	Result
+Students	600
+Service Requests	1200
+Orphan Requests	0
+Requests Without History	0
+Students Without Requests	0
+

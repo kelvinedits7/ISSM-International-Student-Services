@@ -1,0 +1,13 @@
+﻿==========================================================
+SECTION: 03_OBJECTS
+TEST: Final_Object_Inventory
+STATUS: PASS
+==========================================================
+
+Object_Type	Total
+TABLES	16
+VIEWS	6
+PROCEDURES	23
+TRIGGERS	22
+FOREIGN_KEYS	50
+

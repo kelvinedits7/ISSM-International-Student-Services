@@ -1,0 +1,11 @@
+﻿==========================================================
+SECTION: 06_SECURITY
+TEST: Grants_role_coordinator
+STATUS: PASS
+==========================================================
+
+Grants for role_coordinator@%
+GRANT USAGE ON *.* TO `role_coordinator`@`%`
+GRANT SELECT (`assigned_staff_id`, `category_id`, `reference_no`, `request_id`, `requested_date`, `status`, `student_id`) ON `issm_install_rehearsal`.`service_request` TO `role_coordinator`@`%`
+GRANT SELECT (`assigned_staff_id`, `category_id`, `reference_no`, `request_id`, `requested_date`, `status`, `student_id`) ON `issm_test_20261212`.`service_request` TO `role_coordinator`@`%`
+
