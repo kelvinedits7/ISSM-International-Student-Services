@@ -1,0 +1,59 @@
+﻿============================================================
+INTERNATIONAL STUDENT SERVICES MANAGEMENT SYSTEM
+FINAL PERFORMANCE ANALYSIS
+============================================================
+
+Date: 12/14/2026 12:57:39
+
+Database: issm_test_20261212
+MySQL Host: 127.0.0.1
+MySQL Port: 3307
+Login Path: issm-audit
+
+Mode: READ-ONLY
+
+No database records or database objects will be modified.
+
+============================================================
+
+
+============================================================
+FINAL PERFORMANCE TEST SUMMARY
+============================================================
+
+Completed: 12/14/2026 12:57:41
+
+Successful MySQL executions: 20
+Failed MySQL executions: 0
+Queries requiring review: 0
+
+Database: issm_test_20261212
+
+PERFORMANCE EVIDENCE COLLECTED:
+
+1. Database connection and identity.
+2. Actual database record volumes.
+3. Database index inventory.
+4. Five EXPLAIN ANALYZE workloads.
+5. Three repetitions per workload.
+6. Foreign-key metadata and index coverage.
+7. Database object inventory.
+
+IMPORTANT INTERPRETATION:
+
+EXPLAIN ANALYZE provides server-side iterator
+execution information, including actual timing and
+row information.
+
+The PowerShell client elapsed times include MySQL
+process and connection overhead. They must not be
+treated as pure database execution times.
+
+This test is read-only. No indexes, records,
+procedures, triggers, or tables were changed.
+
+No before-and-after optimization improvement is
+claimed because no controlled index-change
+comparison was performed.
+
+============================================================

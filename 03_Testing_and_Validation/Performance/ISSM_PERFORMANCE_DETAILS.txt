@@ -1,0 +1,365 @@
+﻿
+
+==================================================
+TEST 1 - DATABASE CONNECTION
+Client elapsed: 50.09 ms
++---------------+--------------------+-----------------+-------------+-----------------------+
+| mysql_version | database_name      | server_hostname | server_port | authenticated_account |
++---------------+--------------------+-----------------+-------------+-----------------------+
+| 8.0.46        | issm_test_20261212 | KelvinEdits     |        3307 | root@localhost        |
++---------------+--------------------+-----------------+-------------+-----------------------+
+
+
+==================================================
+TEST 2 - DATABASE RECORD VOLUMES
+Client elapsed: 80.76 ms
++--------------------------+---------+
+| table_name               | records |
++--------------------------+---------+
+| STUDENT                  |     600 |
+| SERVICE_REQUEST          |    1200 |
+| APPOINTMENT_SLOT         |      32 |
+| APPOINTMENT_BOOKING      |     160 |
+| ACCOMMODATION_UNIT       |      40 |
+| ACCOMMODATION_ASSIGNMENT |     160 |
+| AUDIT_LOG                |    9407 |
+| REQUEST_STATUS_HISTORY   |    2400 |
+| REQUEST_CHECKLIST_ITEM   |    4400 |
++--------------------------+---------+
+
+
+==================================================
+TEST 3 - INDEX INVENTORY
+Client elapsed: 63.99 ms
++--------------------------+--------------------------------+------------+--------------------------+
+| TABLE_NAME               | INDEX_NAME                     | NON_UNIQUE | indexed_columns          |
++--------------------------+--------------------------------+------------+--------------------------+
+| accommodation_assignment | fk_assignment_created_by       |          1 | created_by_staff_id      |
+| accommodation_assignment | fk_assignment_student          |          1 | student_id               |
+| accommodation_assignment | fk_assignment_unit             |          1 | unit_id                  |
+| accommodation_assignment | fk_assignment_updated_by       |          1 | last_updated_by_staff_id |
+| accommodation_assignment | PRIMARY                        |          0 | assignment_id            |
+| accommodation_unit       | fk_unit_created_by             |          1 | created_by_staff_id      |
+| accommodation_unit       | fk_unit_updated_by             |          1 | last_updated_by_staff_id |
+| accommodation_unit       | PRIMARY                        |          0 | unit_id                  |
+| accommodation_unit       | uq_accommodation_building_room |          0 | building, room_no        |
+| appointment_booking      | fk_booking_created_by          |          1 | created_by_staff_id      |
+| appointment_booking      | fk_booking_request_category    |          1 | request_id, category_id  |
+| appointment_booking      | fk_booking_slot_category       |          1 | slot_id, category_id     |
+| appointment_booking      | fk_booking_updated_by          |          1 | last_updated_by_staff_id |
+| appointment_booking      | PRIMARY                        |          0 | booking_id               |
+| appointment_slot         | fk_slot_category               |          1 | category_id              |
+| appointment_slot         | fk_slot_created_by             |          1 | created_by_staff_id      |
+| appointment_slot         | fk_slot_updated_by             |          1 | last_updated_by_staff_id |
+| appointment_slot         | PRIMARY                        |          0 | slot_id                  |
+| appointment_slot         | uq_appointment_slot_category   |          0 | slot_id, category_id     |
+| audit_log                | fk_audit_actor                 |          1 | actor_staff_id           |
+| audit_log                | PRIMARY                        |          0 | audit_id                 |
+| insurance_policy         | fk_insurance_created_by        |          1 | created_by_staff_id      |
+| insurance_policy         | fk_insurance_student           |          1 | student_id               |
+| insurance_policy         | fk_insurance_updated_by        |          1 | last_updated_by_staff_id |
+| insurance_policy         | PRIMARY                        |          0 | policy_id                |
+| permit_record            | fk_permit_created_by           |          1 | created_by_staff_id      |
+| permit_record            | fk_permit_request_student      |          1 | request_id, student_id   |
+| permit_record            | fk_permit_student              |          1 | student_id               |
+| permit_record            | fk_permit_updated_by           |          1 | last_updated_by_staff_id |
+| permit_record            | PRIMARY                        |          0 | permit_id                |
+| request_checklist_item   | fk_checklist_created_by        |          1 | created_by_staff_id      |
+| request_checklist_item   | fk_checklist_item              |          1 | item_id                  |
+| request_checklist_item   | fk_checklist_updated_by        |          1 | last_updated_by_staff_id |
+| request_checklist_item   | PRIMARY                        |          0 | request_id, item_id      |
+| request_status_history   | fk_request_history_request     |          1 | request_id               |
+| request_status_history   | fk_request_history_staff       |          1 | changed_by_staff_id      |
+| request_status_history   | PRIMARY                        |          0 | history_id               |
+| required_item            | fk_required_item_created_by    |          1 | created_by_staff_id      |
+| required_item            | fk_required_item_updated_by    |          1 | last_updated_by_staff_id |
+| required_item            | PRIMARY                        |          0 | item_id                  |
+| required_item            | uq_required_item_category_name |          0 | category_id, item_name   |
+| service_category         | fk_category_created_by         |          1 | created_by_staff_id      |
+| service_category         | fk_category_updated_by         |          1 | last_updated_by_staff_id |
+| service_category         | PRIMARY                        |          0 | category_id              |
+| service_category         | uq_service_category_code       |          0 | code                     |
+| service_request          | fk_request_assigned_staff      |          1 | assigned_staff_id        |
+| service_request          | fk_request_category            |          1 | category_id              |
+| service_request          | fk_request_created_by          |          1 | created_by_staff_id      |
+| service_request          | fk_request_student             |          1 | student_id               |
+| service_request          | fk_request_updated_by          |          1 | last_updated_by_staff_id |
+| service_request          | PRIMARY                        |          0 | request_id               |
+| service_request          | uq_service_request_category    |          0 | request_id, category_id  |
+| service_request          | uq_service_request_reference   |          0 | reference_no             |
+| service_request          | uq_service_request_student     |          0 | request_id, student_id   |
+| staff                    | fk_staff_created_by            |          1 | created_by_staff_id      |
+| staff                    | fk_staff_updated_by            |          1 | last_updated_by_staff_id |
+| staff                    | PRIMARY                        |          0 | staff_id                 |
+| staff                    | uq_staff_no                    |          0 | staff_no                 |
+| student                  | fk_student_created_by          |          1 | created_by_staff_id      |
+| student                  | fk_student_updated_by          |          1 | last_updated_by_staff_id |
+| student                  | PRIMARY                        |          0 | student_id               |
+| student                  | uq_student_no                  |          0 | student_no               |
+| student                  | uq_student_passport            |          0 | passport_no, nationality |
+| study_status_history     | fk_study_history_staff         |          1 | changed_by_staff_id      |
+| study_status_history     | fk_study_history_student       |          1 | student_id               |
+| study_status_history     | PRIMARY                        |          0 | history_id               |
+| term                     | fk_term_created_by             |          1 | created_by_staff_id      |
+| term                     | fk_term_updated_by             |          1 | last_updated_by_staff_id |
+| term                     | PRIMARY                        |          0 | term_id                  |
+| term                     | uq_term_name                   |          0 | name                     |
++--------------------------+--------------------------------+------------+--------------------------+
+
+
+==================================================
+Student lookup - EXPLAIN ANALYZE run 1
+Client elapsed: 52.85 ms
++---------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                           |
++---------------------------------------------------------------------------------------------------+
+| -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..300e-6 rows=1 loops=1)
+ |
++---------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Student lookup - EXPLAIN ANALYZE run 2
+Client elapsed: 49.91 ms
++---------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                           |
++---------------------------------------------------------------------------------------------------+
+| -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..200e-6 rows=1 loops=1)
+ |
++---------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Student lookup - EXPLAIN ANALYZE run 3
+Client elapsed: 50.42 ms
++-----------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                 |
++-----------------------------------------------------------------------------------------+
+| -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0..0 rows=1 loops=1)
+ |
++-----------------------------------------------------------------------------------------+
+
+
+==================================================
+Requests for one student - EXPLAIN ANALYZE run 1
+Client elapsed: 52.73 ms
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: service_request.requested_date DESC  (cost=0.7 rows=2) (actual time=0.376..0.376 rows=2 loops=1)
+    -> Index lookup on SERVICE_REQUEST using fk_request_student (student_id=1)  (cost=0.7 rows=2) (actual time=0.341..0.344 rows=2 loops=1)
+ |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Requests for one student - EXPLAIN ANALYZE run 2
+Client elapsed: 48.68 ms
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                    |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: service_request.requested_date DESC  (cost=0.7 rows=2) (actual time=0.0676..0.0678 rows=2 loops=1)
+    -> Index lookup on SERVICE_REQUEST using fk_request_student (student_id=1)  (cost=0.7 rows=2) (actual time=0.0494..0.0514 rows=2 loops=1)
+ |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Requests for one student - EXPLAIN ANALYZE run 3
+Client elapsed: 49.86 ms
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                    |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: service_request.requested_date DESC  (cost=0.7 rows=2) (actual time=0.0789..0.0791 rows=2 loops=1)
+    -> Index lookup on SERVICE_REQUEST using fk_request_student (student_id=1)  (cost=0.7 rows=2) (actual time=0.0567..0.0588 rows=2 loops=1)
+ |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Active bookings for one appointment slot - EXPLAIN ANALYZE run 1
+Client elapsed: 49.99 ms
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                    |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Filter: (appointment_booking.`status` = 'Active')  (cost=0.85 rows=1) (actual time=0.181..0.185 rows=10 loops=1)
+    -> Index lookup on APPOINTMENT_BOOKING using fk_booking_slot_category (slot_id=1)  (cost=0.85 rows=10) (actual time=0.179..0.182 rows=10 loops=1)
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Active bookings for one appointment slot - EXPLAIN ANALYZE run 2
+Client elapsed: 50.76 ms
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Filter: (appointment_booking.`status` = 'Active')  (cost=0.85 rows=1) (actual time=0.0647..0.0694 rows=10 loops=1)
+    -> Index lookup on APPOINTMENT_BOOKING using fk_booking_slot_category (slot_id=1)  (cost=0.85 rows=10) (actual time=0.0625..0.0659 rows=10 loops=1)
+ |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Active bookings for one appointment slot - EXPLAIN ANALYZE run 3
+Client elapsed: 51.31 ms
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                    |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Filter: (appointment_booking.`status` = 'Active')  (cost=0.85 rows=1) (actual time=0.287..0.292 rows=10 loops=1)
+    -> Index lookup on APPOINTMENT_BOOKING using fk_booking_slot_category (slot_id=1)  (cost=0.85 rows=10) (actual time=0.284..0.287 rows=10 loops=1)
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Accommodation assignments for one unit - EXPLAIN ANALYZE run 1
+Client elapsed: 52.25 ms
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                          |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: accommodation_assignment.check_in_date  (cost=1.15 rows=4) (actual time=0.18..0.181 rows=4 loops=1)
+    -> Index lookup on ACCOMMODATION_ASSIGNMENT using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.158..0.161 rows=4 loops=1)
+ |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Accommodation assignments for one unit - EXPLAIN ANALYZE run 2
+Client elapsed: 56.78 ms
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                               |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: accommodation_assignment.check_in_date  (cost=1.15 rows=4) (actual time=0.0523..0.0526 rows=4 loops=1)
+    -> Index lookup on ACCOMMODATION_ASSIGNMENT using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0305..0.0329 rows=4 loops=1)
+ |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Accommodation assignments for one unit - EXPLAIN ANALYZE run 3
+Client elapsed: 56.24 ms
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                               |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: accommodation_assignment.check_in_date  (cost=1.15 rows=4) (actual time=0.0704..0.0706 rows=4 loops=1)
+    -> Index lookup on ACCOMMODATION_ASSIGNMENT using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0522..0.0546 rows=4 loops=1)
+ |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Status history for one request - EXPLAIN ANALYZE run 1
+Client elapsed: 70.29 ms
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                 |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: request_status_history.changed_at  (cost=0.7 rows=2) (actual time=0.0984..0.0987 rows=2 loops=1)
+    -> Index lookup on REQUEST_STATUS_HISTORY using fk_request_history_request (request_id=1)  (cost=0.7 rows=2) (actual time=0.0795..0.0819 rows=2 loops=1)
+ |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Status history for one request - EXPLAIN ANALYZE run 2
+Client elapsed: 65.83 ms
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                             |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: request_status_history.changed_at  (cost=0.7 rows=2) (actual time=0.343..0.343 rows=2 loops=1)
+    -> Index lookup on REQUEST_STATUS_HISTORY using fk_request_history_request (request_id=1)  (cost=0.7 rows=2) (actual time=0.318..0.321 rows=2 loops=1)
+ |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+Status history for one request - EXPLAIN ANALYZE run 3
+Client elapsed: 56.73 ms
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                 |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Sort: request_status_history.changed_at  (cost=0.7 rows=2) (actual time=0.0659..0.0661 rows=2 loops=1)
+    -> Index lookup on REQUEST_STATUS_HISTORY using fk_request_history_request (request_id=1)  (cost=0.7 rows=2) (actual time=0.0459..0.0486 rows=2 loops=1)
+ |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+==================================================
+TEST 9 - FOREIGN KEY INDEX COVERAGE
+Client elapsed: 51.37 ms
++--------------------------+--------------------------+-----------------------------+-----------------------+------------------------+
+| TABLE_NAME               | COLUMN_NAME              | CONSTRAINT_NAME             | REFERENCED_TABLE_NAME | REFERENCED_COLUMN_NAME |
++--------------------------+--------------------------+-----------------------------+-----------------------+------------------------+
+| accommodation_assignment | created_by_staff_id      | fk_assignment_created_by    | staff                 | staff_id               |
+| accommodation_assignment | student_id               | fk_assignment_student       | student               | student_id             |
+| accommodation_assignment | unit_id                  | fk_assignment_unit          | accommodation_unit    | unit_id                |
+| accommodation_assignment | last_updated_by_staff_id | fk_assignment_updated_by    | staff                 | staff_id               |
+| accommodation_unit       | created_by_staff_id      | fk_unit_created_by          | staff                 | staff_id               |
+| accommodation_unit       | last_updated_by_staff_id | fk_unit_updated_by          | staff                 | staff_id               |
+| appointment_booking      | created_by_staff_id      | fk_booking_created_by       | staff                 | staff_id               |
+| appointment_booking      | request_id               | fk_booking_request          | service_request       | request_id             |
+| appointment_booking      | request_id               | fk_booking_request_category | service_request       | request_id             |
+| appointment_booking      | category_id              | fk_booking_request_category | service_request       | category_id            |
+| appointment_booking      | slot_id                  | fk_booking_slot             | appointment_slot      | slot_id                |
+| appointment_booking      | slot_id                  | fk_booking_slot_category    | appointment_slot      | slot_id                |
+| appointment_booking      | category_id              | fk_booking_slot_category    | appointment_slot      | category_id            |
+| appointment_booking      | last_updated_by_staff_id | fk_booking_updated_by       | staff                 | staff_id               |
+| appointment_slot         | category_id              | fk_slot_category            | service_category      | category_id            |
+| appointment_slot         | created_by_staff_id      | fk_slot_created_by          | staff                 | staff_id               |
+| appointment_slot         | last_updated_by_staff_id | fk_slot_updated_by          | staff                 | staff_id               |
+| audit_log                | actor_staff_id           | fk_audit_actor              | staff                 | staff_id               |
+| insurance_policy         | created_by_staff_id      | fk_insurance_created_by     | staff                 | staff_id               |
+| insurance_policy         | student_id               | fk_insurance_student        | student               | student_id             |
+| insurance_policy         | last_updated_by_staff_id | fk_insurance_updated_by     | staff                 | staff_id               |
+| permit_record            | created_by_staff_id      | fk_permit_created_by        | staff                 | staff_id               |
+| permit_record            | request_id               | fk_permit_request_student   | service_request       | request_id             |
+| permit_record            | student_id               | fk_permit_request_student   | service_request       | student_id             |
+| permit_record            | student_id               | fk_permit_student           | student               | student_id             |
+| permit_record            | last_updated_by_staff_id | fk_permit_updated_by        | staff                 | staff_id               |
+| request_checklist_item   | created_by_staff_id      | fk_checklist_created_by     | staff                 | staff_id               |
+| request_checklist_item   | item_id                  | fk_checklist_item           | required_item         | item_id                |
+| request_checklist_item   | request_id               | fk_checklist_request        | service_request       | request_id             |
+| request_checklist_item   | last_updated_by_staff_id | fk_checklist_updated_by     | staff                 | staff_id               |
+| request_status_history   | request_id               | fk_request_history_request  | service_request       | request_id             |
+| request_status_history   | changed_by_staff_id      | fk_request_history_staff    | staff                 | staff_id               |
+| required_item            | category_id              | fk_required_item_category   | service_category      | category_id            |
+| required_item            | created_by_staff_id      | fk_required_item_created_by | staff                 | staff_id               |
+| required_item            | last_updated_by_staff_id | fk_required_item_updated_by | staff                 | staff_id               |
+| service_category         | created_by_staff_id      | fk_category_created_by      | staff                 | staff_id               |
+| service_category         | last_updated_by_staff_id | fk_category_updated_by      | staff                 | staff_id               |
+| service_request          | assigned_staff_id        | fk_request_assigned_staff   | staff                 | staff_id               |
+| service_request          | category_id              | fk_request_category         | service_category      | category_id            |
+| service_request          | created_by_staff_id      | fk_request_created_by       | staff                 | staff_id               |
+| service_request          | student_id               | fk_request_student          | student               | student_id             |
+| service_request          | last_updated_by_staff_id | fk_request_updated_by       | staff                 | staff_id               |
+| staff                    | created_by_staff_id      | fk_staff_created_by         | staff                 | staff_id               |
+| staff                    | last_updated_by_staff_id | fk_staff_updated_by         | staff                 | staff_id               |
+| student                  | created_by_staff_id      | fk_student_created_by       | staff                 | staff_id               |
+| student                  | last_updated_by_staff_id | fk_student_updated_by       | staff                 | staff_id               |
+| study_status_history     | changed_by_staff_id      | fk_study_history_staff      | staff                 | staff_id               |
+| study_status_history     | student_id               | fk_study_history_student    | student               | student_id             |
+| term                     | created_by_staff_id      | fk_term_created_by          | staff                 | staff_id               |
+| term                     | last_updated_by_staff_id | fk_term_updated_by          | staff                 | staff_id               |
++--------------------------+--------------------------+-----------------------------+-----------------------+------------------------+
+
+
+==================================================
+TEST 10 - DATABASE OBJECT INVENTORY
+Client elapsed: 60.92 ms
++------------+---------------+
+| TABLE_TYPE | total_objects |
++------------+---------------+
+| BASE TABLE |            16 |
+| VIEW       |             6 |
++------------+---------------+
++--------------+----------------+
+| ROUTINE_TYPE | total_routines |
++--------------+----------------+
+| PROCEDURE    |             23 |
++--------------+----------------+
++----------------+
+| total_triggers |
++----------------+
+|             22 |
++----------------+
+

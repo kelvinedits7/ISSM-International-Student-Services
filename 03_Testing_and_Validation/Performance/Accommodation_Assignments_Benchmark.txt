@@ -1,0 +1,15 @@
+﻿RUN 1
+-> Index lookup on accommodation_assignment using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0629..0.065 rows=4 loops=1)
+
+RUN 2
+-> Index lookup on accommodation_assignment using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0368..0.0387 rows=4 loops=1)
+
+RUN 3
+-> Index lookup on accommodation_assignment using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.023..0.0247 rows=4 loops=1)
+
+RUN 4
+-> Index lookup on accommodation_assignment using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0275..0.0296 rows=4 loops=1)
+
+RUN 5
+-> Index lookup on accommodation_assignment using fk_assignment_unit (unit_id=1)  (cost=1.15 rows=4) (actual time=0.0236..0.0255 rows=4 loops=1)
+
