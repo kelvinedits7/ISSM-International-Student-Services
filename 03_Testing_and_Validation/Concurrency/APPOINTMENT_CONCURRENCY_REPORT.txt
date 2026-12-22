@@ -1,0 +1,19 @@
+﻿
+Test                         Status Details                                                                
+----                         ------ -------                                                                
+MySQL connection             PASS   8.0.46	root@localhost	3307                                             
+Officer authentication       PASS   issm_S0002@localhost                                                   
+Medical request selection    PASS   Requests 1072 and 1076 selected.                                       
+Temporary slot creation      PASS   Slot 64 created with capacity 1.                                       
+Concurrent booking execution PASS   One booking succeeded; one received ISSM-E10.                          
+Capacity protection          FAIL   Expected one active booking; found 49.                                 
+Temporary data cleanup       FAIL   ERROR 1644 (45000) at line 1: ISSM-E19: Audit records cannot be deleted
+
+
+
+
+FINAL SUMMARY
+Passed: 5
+Failed: 2
+Database: issm_transaction_test_20261213
+Temporary slot: 64
